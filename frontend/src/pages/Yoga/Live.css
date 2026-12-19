@@ -1,0 +1,380 @@
+/* Built to be read from a yoga mat a few metres away: one big clock, one big sentence, and a
+   colour change around the picture when the pose locks. */
+.live {
+  --bar: 72px;
+  --pad: clamp(12px, 1.6vw, 24px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 0 var(--pad) var(--pad);
+  background: linear-gradient(var(--night-900), var(--night-700));
+}
+
+.live-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: var(--bar);
+}
+
+.live-bar h1 {
+  font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+  outline: none;
+}
+
+.live-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.live-main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(min-content, 1fr);
+  gap: var(--pad);
+}
+
+/* The picture with its sentence underneath, never on top: the feet are at the bottom edge. */
+.mirror {
+  --picture: 54;
+  --status: 4.2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(var(--status), auto);
+  justify-items: center;
+}
+
+.stage {
+  position: relative;
+  grid-area: 1 / 1;
+  width: min(100%, calc(var(--picture) * 1vh * var(--ratio)));
+  width: min(100%, calc(var(--picture) * 1svh * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--night-800);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow 0.35s;
+}
+
+.is-holding .stage {
+  box-shadow: 0 0 0 4px var(--sun), 0 0 80px rgba(255, 178, 84, 0.45);
+}
+
+/* Mirrored, so moving left moves you left on screen. The overlay has to match exactly. */
+.stage-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleX(-1);
+}
+
+.stage-status {
+  grid-area: 2 / 1;
+  align-self: center;
+  margin: 0;
+  padding-top: 10px;
+  font-size: clamp(1.35rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.is-holding .stage-status {
+  color: var(--sun);
+}
+
+/* Until there is a picture, the message takes its place. */
+.stage-status.is-waiting {
+  z-index: 1;
+  grid-area: 1 / 1;
+  max-width: 18em;
+  padding: 14px 24px;
+  border-radius: 12px;
+  background: rgba(4, 9, 18, 0.72);
+}
+
+.stage-problem {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px clamp(16px, 4vw, 48px);
+  overflow: auto;
+  text-align: center;
+}
+
+.stage-problem h2 {
+  font-size: clamp(1rem, 2.4vw, 1.6rem);
+}
+
+.stage-problem p {
+  max-width: 30em;
+  margin: 10px 0 20px;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.readout {
+  display: grid;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--night-800);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* Here the sun is a gauge: its top edge starts at the horizon and reaches the highest mark on the
+   scale exactly at the goal. The travel is the scale's height measured in sun heights. */
+.readout .readout-scene {
+  --scale-height: 58;
+  --sun-height: 50;
+  --sun-size: calc(var(--sun-height) * 1%);
+  --sun-start: 100%;
+  --sun-travel: calc(var(--scale-height) / var(--sun-height) * 100%);
+  --figure-size: 74%;
+  min-height: 190px;
+}
+
+.altitude {
+  position: absolute;
+  right: 14px;
+  bottom: calc(var(--horizon) - 0.5em);
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  height: calc(var(--scale-height) * 1% + 1em);
+  color: #dbe7f3;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1;
+  text-align: right;
+  text-shadow: 0 0 8px rgba(5, 12, 24, 0.9);
+}
+
+.altitude span::after {
+  display: inline-block;
+  width: 12px;
+  margin-left: 8px;
+  border-top: 2px solid currentColor;
+  vertical-align: middle;
+  content: '';
+}
+
+.readout-numbers {
+  align-self: center;
+  padding: clamp(14px, 1.5vw, 24px) clamp(16px, 1.6vw, 26px) clamp(16px, 1.6vw, 26px);
+}
+
+.readout-numbers p {
+  margin: 0;
+}
+
+.clock-label {
+  display: block;
+  color: var(--muted);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.clock-time {
+  display: block;
+  color: #8fa4bb;
+  font-size: clamp(4.4rem, 7.4vw, 7.6rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.clock-time small {
+  margin-left: 0.12em;
+  font-size: 0.4em;
+  letter-spacing: 0;
+}
+
+.clock.is-running .clock-label,
+.clock.is-running .clock-time {
+  color: var(--sun);
+}
+
+.match {
+  margin-top: 12px;
+}
+
+.match p {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+}
+
+.match-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.match-track {
+  position: relative;
+  height: 10px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: var(--night-600);
+}
+
+.match-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--cool);
+}
+
+.is-holding .match-fill {
+  background: var(--sun);
+}
+
+.match-mark {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--text);
+}
+
+.readout-numbers .bests {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 20px;
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.bests strong {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phone held upright: picture and numbers side by side under the camera. */
+@media (max-width: 899px) {
+  .readout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .clock-time {
+    font-size: clamp(3.4rem, 15vw, 6.4rem);
+  }
+}
+
+/* Short phones: everything has to fit without scrolling. */
+@media (orientation: portrait) and (max-height: 760px) {
+  .live {
+    --bar: 60px;
+  }
+
+  .mirror {
+    --picture: 44;
+    --status: 3.4rem;
+  }
+
+  .readout .readout-scene {
+    min-height: 0;
+  }
+
+  .clock-time {
+    font-size: 3.2rem;
+  }
+
+  .match,
+  .readout-numbers .bests {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stage.is-problem {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .readout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .live-actions .button {
+    padding: 8px 14px;
+  }
+
+  .live-sound-label {
+    display: none;
+  }
+}
+
+/* Laptops, desktops and phones held sideways. */
+@media (min-width: 900px), (orientation: landscape) and (min-width: 640px) {
+  .live-main {
+    grid-template-columns: minmax(0, 1fr) clamp(230px, 27vw, 430px);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .mirror {
+    --status: 5.4rem;
+    align-content: center;
+  }
+
+  .stage {
+    width: min(100%, calc((100vh - var(--bar) - var(--pad) - var(--status)) * var(--ratio)));
+    width: min(100%, calc((100svh - var(--bar) - var(--pad) - var(--status)) * var(--ratio)));
+  }
+
+  .readout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
+
+/* Room for the seconds scale beside the figure. */
+@media (min-width: 900px) {
+  .readout .readout-scene {
+    --sun-x: calc(50% - 24px);
+  }
+
+  .readout-scene .dawn-figure {
+    max-width: calc(100% - 68px);
+  }
+
+  .altitude {
+    display: flex;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .live {
+    --bar: 56px;
+  }
+
+  .mirror {
+    --status: 3.4rem;
+  }
+
+  .readout .readout-scene {
+    display: none;
+  }
+
+  .readout {
+    grid-template-rows: auto;
+    align-content: center;
+  }
+
+  .clock-time {
+    font-size: 5.6rem;
+  }
+}

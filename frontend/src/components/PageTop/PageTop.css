@@ -1,0 +1,63 @@
+.page-top {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 440px;
+}
+
+.page-top .page-scene {
+  --sun-x: 76%;
+  --horizon: 76px;
+  --sun-size: 250px;
+  --figure-size: 340px;
+  position: absolute;
+  inset: 0;
+}
+
+/* Lines up with the text column below it. */
+.page-title {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: calc(var(--header) + 28px) var(--gutter) 132px;
+}
+
+.page-title h1 {
+  font-size: clamp(1.7rem, 4vw, 2.9rem);
+}
+
+.page-title p {
+  max-width: min(30em, 56%);
+  margin: 16px 0 0;
+  font-size: 1.25rem;
+  text-wrap: pretty;
+}
+
+.page-title .button {
+  margin-top: 26px;
+}
+
+/* Too narrow for two columns: the figure goes under the text. */
+@media (max-width: 760px) {
+  .page-top {
+    min-height: 0;
+  }
+
+  .page-top .page-scene {
+    --sun-x: 50%;
+    --horizon: 44px;
+    --sun-size: 130px;
+    --figure-size: 184px;
+  }
+
+  .page-title {
+    padding: calc(var(--header) + 16px) var(--gutter) 218px;
+  }
+
+  .page-title p {
+    max-width: 34em;
+    margin-top: 12px;
+    font-size: 1.15rem;
+  }
+}

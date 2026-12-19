@@ -1,0 +1,101 @@
+.dawn {
+  --sun-x: 50%;
+  --horizon: 24%;
+  --sun-size: 52%;
+  --figure-size: 78%;
+  --sun-start: 93%;
+  --sun-travel: 121%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(#060c19 0%, #0b1a30 45%, #17314f calc(100% - var(--horizon)));
+}
+
+.dawn-layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--rise-time) linear;
+}
+
+/* A fixed handful of stars that fade as the sky brightens. */
+.dawn-stars {
+  opacity: calc(0.9 - var(--rise) * 0.9);
+  background-image:
+    radial-gradient(1.2px 1.2px at 8% 14%, #fff, transparent),
+    radial-gradient(1px 1px at 17% 38%, #cfe6ff, transparent),
+    radial-gradient(1.4px 1.4px at 29% 9%, #fff, transparent),
+    radial-gradient(1px 1px at 36% 27%, #cfe6ff, transparent),
+    radial-gradient(1px 1px at 47% 12%, #fff, transparent),
+    radial-gradient(1.3px 1.3px at 58% 31%, #cfe6ff, transparent),
+    radial-gradient(1px 1px at 66% 7%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 77% 19%, #fff, transparent),
+    radial-gradient(1px 1px at 86% 36%, #cfe6ff, transparent),
+    radial-gradient(1.2px 1.2px at 94% 11%, #fff, transparent),
+    radial-gradient(1px 1px at 23% 52%, #cfe6ff, transparent),
+    radial-gradient(1px 1px at 91% 55%, #fff, transparent);
+}
+
+.dawn-day {
+  opacity: var(--rise);
+  background: linear-gradient(
+    #0b2140 0%,
+    #17406a 34%,
+    #35607f 58%,
+    #c08d74 calc(91% - var(--horizon)),
+    #ffc988 calc(100% - var(--horizon))
+  );
+}
+
+.dawn-glow {
+  opacity: calc(0.34 + var(--rise) * 0.66);
+  background: radial-gradient(
+    ellipse 58% 46% at var(--sun-x) calc(100% - var(--horizon)),
+    rgba(255, 154, 84, 0.85),
+    rgba(255, 138, 74, 0.28) 45%,
+    transparent 100%
+  );
+}
+
+.dawn-sun {
+  position: absolute;
+  left: var(--sun-x);
+  bottom: var(--horizon);
+  height: var(--sun-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #fff0c9 0%, #ffd27a 38%, #ffb04d 70%, #ff8f48 100%);
+  box-shadow: 0 0 90px 10px rgba(255, 170, 84, 0.45);
+  transform: translate(-50%, calc(var(--sun-start) - var(--rise) * var(--sun-travel)));
+  transition: transform var(--rise-time) linear;
+}
+
+.dawn-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--horizon);
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 196, 130, 0.5);
+  background: linear-gradient(#142a45, #081120 70%);
+}
+
+/* The sun's reflection, broken up by flat ripples. */
+.dawn-shine {
+  opacity: calc(0.3 + var(--rise) * 0.7);
+  background:
+    repeating-linear-gradient(transparent 0 3px, #0c1a2e 3px 8px, transparent 8px 10px, #0c1a2e 10px 17px),
+    linear-gradient(rgba(255, 196, 118, 0.95), rgba(255, 146, 84, 0.55));
+  -webkit-mask-image: radial-gradient(ellipse 17% 118% at var(--sun-x) 0, #000 15%, transparent);
+  mask-image: radial-gradient(ellipse 17% 118% at var(--sun-x) 0, #000 15%, transparent);
+}
+
+.dawn-figure {
+  position: absolute;
+  left: var(--sun-x);
+  bottom: calc(var(--horizon) - var(--figure-size) * 0.22);
+  height: var(--figure-size);
+  max-width: 100%;
+  aspect-ratio: 1.12;
+  transform: translateX(-50%);
+}

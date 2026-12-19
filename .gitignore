@@ -1,0 +1,9 @@
+node_modules/
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# Checkpoint that training.py writes while it runs
+weights.best.keras

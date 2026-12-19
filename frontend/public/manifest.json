@@ -1,0 +1,13 @@
+{
+  "short_name": "Yoga Trainer",
+  "name": "AI Yoga Trainer",
+  "description": "Checks your yoga pose through your webcam and times how long you hold it.",
+  "icons": [
+    { "src": "logo192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "logo512.png", "type": "image/png", "sizes": "512x512" }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#060c18",
+  "background_color": "#060c18"
+}

@@ -1,0 +1,8 @@
+# Tested together with Python 3.12 on Windows 11.
+tensorflow==2.22.0
+keras==3.16.0
+numpy==2.5.5
+opencv-python==5.1.0.95
+pandas==3.1.2
+scikit-learn==1.10.0
+tqdm==4.70.2
